@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en" data-led="glacier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nadeau's Ice Sculptures website concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept redesign for Nadeau's Ice Sculptures, 7623 Roosevelt Road, Forest Park, Illinois. Not the business's live site.">
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  document.documentElement.classList.add("js");
+  try { var led = localStorage.getItem("nadeau.concept.led"); if (led) { document.documentElement.setAttribute("data-led", led); } } catch (e) {}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-strip" role="note" aria-label="Concept notice">
+  <div class="wrap concept-strip__in">
+    <p>Concept by Jason Kemp. Not the business's live site. Nothing here books or charges.</p>
+    <button type="button" class="linkbtn" id="open-concept" aria-haspopup="dialog">About this concept</button>
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__in">
+    <a class="wordmark" href="#home" aria-label="Nadeau's Ice Sculptures, home">
+      <span class="wordmark__name">Nadeau's</span>
+      <span class="wordmark__sub">Ice Sculptures</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" data-nav="work">Portfolio</a>
+      <a href="#dry-ice" data-nav="dry-ice">Dry ice</a>
+      <a href="#ice-house" data-nav="ice-house">The Ice House</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+    </nav>
+    <div class="site-header__side">
+      <a class="phone" href="tel:+17083663333">(708) 366-3333</a>
+      <a class="btn btn--ice btn--sm" href="#quote">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ================= HOME ================= -->
+  <section class="view is-active" data-view="home" data-title="Nadeau's Ice Sculptures website concept" aria-labelledby="h-home">
+
+    <div class="hero" id="hero">
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow">Forest Park, Illinois. Carving since 1980.</p>
+          <h1 id="h-home" class="ice-text">America's oldest. Chicago's best.</h1>
+          <p class="lede">Nadeau's Ice Sculptures has carved, delivered and set up ice for Chicagoland events since 1980. Sculptures, logos, ice bars, drink luges and serving displays, all made to order from ice grown in the Forest Park ice house.</p>
+          <div class="btnrow">
+            <a class="btn btn--ice" href="#quote">Get a quote</a>
+            <a class="btn btn--ghost" href="#work">See the portfolio</a>
+          </div>
+          <div class="led" role="group" aria-label="Uplight color for this page">
+            <span class="led__label">Try an uplight</span>
+            <button type="button" class="led__dot led__dot--glacier" data-led-set="glacier" aria-pressed="true"><span class="sr">Glacier blue</span></button>
+            <button type="button" class="led__dot led__dot--aurora" data-led-set="aurora" aria-pressed="false"><span class="sr">Aurora green</span></button>
+            <button type="button" class="led__dot led__dot--magenta" data-led-set="magenta" aria-pressed="false"><span class="sr">Magenta</span></button>
+            <button type="button" class="led__dot led__dot--warm" data-led-set="warm" aria-pressed="false"><span class="sr">Warm white</span></button>
+          </div>
+        </div>
+
+        <figure class="hero__ice">
+          <div class="hero__frame">
+            <img src="img/work/hero-diamond-luge.webp" alt="Diamond shaped ice sculpture on a faceted column holding two bottles, lit from below" width="1400" height="1400" fetchpriority="high">
+          </div>
+          <figcaption>Diamond bottle display, from Nadeau's portfolio. The color preview is a filter on this one photo.</figcaption>
+        </figure>
+
+        <form class="slab starter" id="starter-form" novalidate aria-labelledby="starter-title">
+          <p class="slab__title" id="starter-title">Start a quote</p>
+          <div class="starter__row">
+            <div class="field">
+              <label for="s-date">Event date</label>
+              <input type="date" id="s-date" name="date">
+            </div>
+            <div class="field">
+              <label for="s-event">Event</label>
+              <select id="s-event" name="event">
+                <option value="">Choose one</option>
+                <option>Wedding</option>
+                <option>Company or brand event</option>
+                <option>Birthday or anniversary</option>
+                <option>Holiday party</option>
+                <option>Festival or community event</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-ice">What kind of ice</label>
+              <select id="s-ice" name="ice">
+                <option value="">Not sure yet</option>
+                <option>Sculpture</option>
+                <option>Logo in ice</option>
+                <option>Ice bar</option>
+                <option>Drink luge</option>
+                <option>Serving display</option>
+                <option>Ice games</option>
+                <option>Live carving</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--ice">Next: a few details</button>
+          </div>
+          <p class="fine">A request, not an order. Nadeau's follows up with a quote.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="band band--stats">
+      <div class="wrap stats">
+        <div class="stat"><p class="stat__n ice-text">1980</p><p class="stat__l">The year Jim Nadeau founded the company</p></div>
+        <div class="stat"><p class="stat__n ice-text">360 <span>lb</span></p><p class="stat__l">One full block of ice before the carving starts</p></div>
+        <div class="stat"><p class="stat__n ice-text">8 to 15 <span>hrs</span></p><p class="stat__l">How long a sculpture holds indoors at room temperature</p></div>
+        <div class="stat"><p class="stat__n ice-text">84 <span>tons</span></p><p class="stat__l">The biggest build: a 100 foot ice train filled with Oreo cookies</p></div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <div class="sectionhead">
+          <p class="eyebrow">From the portfolio</p>
+          <h2>Pick a piece. Ask for one like it.</h2>
+          <p class="sectionhead__sub">Tap any photo to start a quote with that piece attached. Every photo here is Nadeau's own work.</p>
+        </div>
+        <div class="showcase">
+          <button type="button" class="tile frosty showcase__a" data-piece="skyline-blue">
+            <img src="img/work/skyline-blue.webp" alt="City skyline carved in ice, lit blue, in front of a neon sign" width="1400" height="1399" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Wow factor</span>Skyline in ice</span>
+          </button>
+          <button type="button" class="tile frosty showcase__b" data-piece="linked-hearts">
+            <img src="img/thumb/linked-hearts.webp" alt="Two linked hearts carved in clear ice on a black background" width="720" height="720" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Bridal</span>Linked hearts</span>
+          </button>
+          <button type="button" class="tile frosty showcase__c" data-piece="logo-mountains">
+            <img src="img/thumb/logo-mountains.webp" alt="Ice sculpture with a red logo and cans frozen inside, flanked by carved mountains" width="720" height="720" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Promotion</span>Logo in color, with mountains</span>
+          </button>
+          <button type="button" class="tile frosty showcase__d" data-piece="bar-blossoms">
+            <img src="img/work/bar-blossoms.webp" alt="Ice bar with pink blossoms frozen inside the front panels, lit from below" width="1400" height="1085" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Ice bars</span>Bar with frozen blossoms</span>
+          </button>
+          <button type="button" class="tile frosty showcase__e" data-piece="castle">
+            <img src="img/thumb/castle.webp" alt="Ice castle with towers, lit blue and purple from inside" width="480" height="720" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Bridal</span>Castle, lit from inside</span>
+          </button>
+          <button type="button" class="tile frosty showcase__f" data-piece="seafood-tiers">
+            <img src="img/thumb/seafood-tiers.webp" alt="Three ice trays of shrimp raised on carved ice stands, on a black background" width="720" height="720" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Serving platters</span>Three tier seafood display</span>
+          </button>
+          <button type="button" class="tile frosty showcase__g" data-piece="snowflake-panel">
+            <img src="img/thumb/snowflake-panel.webp" alt="Clear ice panel etched with snowflakes on a black background" width="628" height="720" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Holidays</span>Snowflake panel</span>
+          </button>
+          <button type="button" class="tile frosty showcase__h" data-piece="checkerboard">
+            <img src="img/thumb/checkerboard.webp" alt="Checkerboard made of ice with red and black pieces" width="720" height="480" loading="lazy">
+            <span class="tile__cap"><span class="tile__cat">Fun and games</span>Ice checkerboard</span>
+          </button>
+        </div>
+        <p class="center"><a class="btn btn--ghost" href="#work">Open the full portfolio</a></p>
+      </div>
+    </div>
+
+    <div class="band band--deep">
+      <div class="wrap">
+        <div class="sectionhead">
+          <p class="eyebrow">What Nadeau's carves</p>
+          <h2>From one block to 84 tons</h2>
+        </div>
+        <ul class="carves">
+          <li><a href="#work/celebration"><img src="img/thumb/ninety-years.webp" alt="" width="662" height="720" loading="lazy"><span><strong>Celebrations</strong>Birthdays, anniversaries and milestones, with the numbers cut into the ice.</span></a></li>
+          <li><a href="#work/bridal"><img src="img/thumb/flowers-in-ice.webp" alt="" width="480" height="720" loading="lazy"><span><strong>Bridal</strong>Hearts, monograms, castles and flowers frozen inside the block.</span></a></li>
+          <li><a href="#work/promotion"><img src="img/thumb/logo-blue-uplight.webp" alt="" width="720" height="540" loading="lazy"><span><strong>Promotion</strong>Your logo in ice, etched clear or filled with color.</span></a></li>
+          <li><a href="#work/holidays"><img src="img/thumb/gold-tree.webp" alt="" width="537" height="720" loading="lazy"><span><strong>Holidays</strong>Trees, stars, reindeer and a clock for midnight.</span></a></li>
+          <li><a href="#work/platters"><img src="img/thumb/platter-purple.webp" alt="" width="720" height="540" loading="lazy"><span><strong>Serving platters</strong>Tiered ice displays for seafood and the buffet.</span></a></li>
+          <li><a href="#work/bars"><img src="img/thumb/bar-blue.webp" alt="" width="720" height="504" loading="lazy"><span><strong>Ice bars</strong>Full bars built from blocks, with names, logos or flowers frozen in.</span></a></li>
+          <li><a href="#work/beverage"><img src="img/thumb/drink-luge-pour.webp" alt="" width="720" height="720" loading="lazy"><span><strong>Beverage</strong>Drink luges, bottle displays and punch bowls.</span></a></li>
+          <li><a href="#work/wow"><img src="img/thumb/hanging-ice.webp" alt="" width="405" height="720" loading="lazy"><span><strong>Wow factor</strong>Skylines, walls of hanging ice and multi block builds.</span></a></li>
+          <li><a href="#work/games"><img src="img/thumb/ice-pong.webp" alt="" width="480" height="720" loading="lazy"><span><strong>Fun and games</strong>Ice pong tables, ring toss and games for block parties and fundraisers.</span></a></li>
+          <li><a href="#quote" data-quote-ice="Live carving"><img src="img/thumb/stacked-blocks.webp" alt="" width="720" height="720" loading="lazy"><span><strong>Live carving</strong>A Nadeau's sculptor carves in front of your guests.</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap twoup">
+        <div class="slab melt">
+          <div class="melt__viz" aria-hidden="true">
+            <div class="melt__block"></div>
+            <div class="melt__puddle"></div>
+          </div>
+          <div class="melt__body">
+            <p class="eyebrow">The question everyone asks</p>
+            <h2 class="h3">Won't it melt?</h2>
+            <p>Indoors at room temperature a sculpture lasts 8 to 15 hours. It can take up to 2 days to melt away completely.</p>
+            <label class="melt__label" for="melt-hours">How long is your event? <output id="melt-out" for="melt-hours">5 hours</output></label>
+            <input type="range" id="melt-hours" min="1" max="15" step="1" value="5">
+            <p class="melt__msg" id="melt-msg" aria-live="polite">A 5 hour event fits inside the 8 hours Nadeau's gives as the low end.</p>
+            <p class="fine">The block is an illustration. The hours come from Nadeau's FAQ.</p>
+          </div>
+        </div>
+
+        <div class="how">
+          <p class="eyebrow">How it works</p>
+          <h2 class="h3">Four steps to ice at your event</h2>
+          <ol class="steps">
+            <li><strong>Send the details.</strong> Date, event and what you have in mind. Attach a portfolio piece or a catalog number if you have one.</li>
+            <li><strong>Nadeau's follows up.</strong> Someone from the team gets in touch with setup options and a quote.</li>
+            <li><strong>Carved to order.</strong> Designers, sculptors and CNC machines cut your piece from ice grown in the Forest Park ice house.</li>
+            <li><strong>Delivered and set up.</strong> The crew brings the piece and sets it up with drainage gear and instructions.</li>
+          </ol>
+          <p><a class="btn btn--ice" href="#quote">Get a quote</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band band--deep">
+      <div class="wrap">
+        <div class="sectionhead">
+          <p class="eyebrow">7623 Roosevelt Road</p>
+          <h2>Come to the Ice House</h2>
+          <p class="sectionhead__sub">The shop is also a place to visit. On the current site these three sit at the bottom of the FAQ page.</p>
+        </div>
+        <div class="trio">
+          <article class="slab trio__card">
+            <h3>Party room</h3>
+            <p>Two party rooms and the freezer, music and projector options, tables and chairs, an ice house tour and one free ice game.</p>
+            <a class="textlink" href="#ice-house" data-icehouse="Party room rental">Ask about the party room</a>
+          </article>
+          <article class="slab trio__card">
+            <h3>Tours</h3>
+            <p>A behind the scenes look at how ice sculptures are made. A fit for team building days and field trips.</p>
+            <a class="textlink" href="#ice-house" data-icehouse="Tour">Ask about a tour</a>
+          </article>
+          <article class="slab trio__card">
+            <h3>On the road</h3>
+            <p>Live sculpture demos at festivals and community events.</p>
+            <a class="textlink" href="#ice-house" data-icehouse="Festival or live demo">Ask about your event</a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="band band--dry">
+      <div class="wrap dryteaser">
+        <div>
+          <p class="eyebrow">Dry ice</p>
+          <h2>Dry ice, by the bag</h2>
+          <p>Freezer went out? Shipping perishables? Fog for a cocktail party? Call ahead and your order is ready when you arrive.</p>
+          <p class="status" data-dry-status aria-live="polite">Pickup Tuesday to Saturday, 9 am to 4 pm</p>
+          <div class="btnrow">
+            <a class="btn btn--ice" href="#dry-ice">Reserve for pickup</a>
+            <a class="btn btn--ghost" href="tel:+17083663333">Call (708) 366-3333</a>
+          </div>
+        </div>
+        <ul class="bags" aria-label="Dry ice prices">
+          <li class="slab bag"><span class="bag__w">10 lb</span><span class="bag__p">$25</span></li>
+          <li class="slab bag"><span class="bag__w">25 lb</span><span class="bag__p">$50</span></li>
+          <li class="slab bag"><span class="bag__w">50 lb</span><span class="bag__p">$95</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band band--cta">
+      <div class="wrap center">
+        <h2 class="ice-text">Lasting memories, in ice.</h2>
+        <p class="lede">Tell Nadeau's the date and the idea. The team takes it from there.</p>
+        <p><a class="btn btn--ice" href="#quote">Get a quote</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <section class="view" data-view="work" data-title="Portfolio | Nadeau's Ice Sculptures concept" aria-labelledby="h-work">
+    <div class="wrap pagehead">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="h-work" class="ice-text" tabindex="-1">Favorite pieces from over 40 years</h1>
+      <p class="lede">46 pieces picked from the nine categories on Nadeau's current site. Open any photo and ask for one like it.</p>
+      <div class="chips" id="work-chips" role="group" aria-label="Portfolio categories"></div>
+      <p class="fine" id="work-count" aria-live="polite"></p>
+    </div>
+    <div class="wrap">
+      <div class="grid" id="work-grid"></div>
+      <noscript><p class="note">The portfolio grid needs JavaScript. The photos are in the img/work folder.</p></noscript>
+    </div>
+    <div class="wrap center pad">
+      <p>Have something else in mind? Nadeau's carves to order.</p>
+      <p><a class="btn btn--ice" href="#quote">Describe your idea</a></p>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="view" data-view="quote" data-title="Get a quote | Nadeau's Ice Sculptures concept" aria-labelledby="h-quote">
+    <div class="wrap pagehead">
+      <p class="eyebrow">Request a quote</p>
+      <h1 id="h-quote" class="ice-text" tabindex="-1">Tell us about your event</h1>
+      <p class="lede">Share the date, the event and the idea. Someone from Nadeau's gets in touch after you send it.</p>
+    </div>
+    <div class="wrap quote">
+      <form class="slab form" id="quote-form" novalidate aria-labelledby="h-quote">
+        <div class="ref" id="quote-ref" hidden>
+          <img id="quote-ref-img" alt="" width="96" height="96">
+          <div>
+            <p class="ref__k">Piece attached</p>
+            <p class="ref__v" id="quote-ref-title"></p>
+          </div>
+          <button type="button" class="linkbtn" id="quote-ref-clear">Remove</button>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The event</legend>
+          <div class="cols">
+            <div class="field">
+              <label for="q-date">Event date</label>
+              <input type="date" id="q-date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="q-event">Type of event</label>
+              <select id="q-event" name="event" required>
+                <option value="">Choose one</option>
+                <option>Wedding</option>
+                <option>Company or brand event</option>
+                <option>Birthday or anniversary</option>
+                <option>Holiday party</option>
+                <option>Festival or community event</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-venue">Venue or town <span class="opt">(optional)</span></label>
+              <input type="text" id="q-venue" name="venue" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="q-guests">Guests <span class="opt">(optional)</span></label>
+              <input type="number" id="q-guests" name="guests" min="1" max="100000" inputmode="numeric">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The ice</legend>
+          <div class="chipset" role="group" aria-label="What kind of ice">
+            <label class="pick"><input type="checkbox" name="ice" value="Sculpture"><span>Sculpture</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Logo in ice"><span>Logo in ice</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Ice bar"><span>Ice bar</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Drink luge"><span>Drink luge</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Serving display"><span>Serving display</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Ice games"><span>Ice games</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Live carving"><span>Live carving</span></label>
+            <label class="pick"><input type="checkbox" name="ice" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+          <div class="cols">
+            <div class="field">
+              <label for="q-code">Catalog number <span class="opt">(optional)</span></label>
+              <input type="text" id="q-code" name="code" placeholder="For example B07 or WIN12" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="q-file">Logo or reference image <span class="opt">(optional)</span></label>
+              <input type="file" id="q-file" name="file" accept="image/*,.pdf,.ai,.eps,.svg">
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-desc">Describe the project</label>
+            <textarea id="q-desc" name="desc" rows="4" placeholder="What should it be, and where will it sit?"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>You</legend>
+          <div class="cols">
+            <div class="field">
+              <label for="q-name">Name</label>
+              <input type="text" id="q-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="q-phone">Phone</label>
+              <input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field field--wide">
+              <label for="q-email">Email</label>
+              <input type="email" id="q-email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="q-heard-l">How did you hear about Nadeau's? <span class="opt">(optional)</span></span>
+            <div class="chipset" role="radiogroup" aria-labelledby="q-heard-l">
+              <label class="pick"><input type="radio" name="heard" value="Online search"><span>Online search</span></label>
+              <label class="pick"><input type="radio" name="heard" value="Friend"><span>Friend</span></label>
+              <label class="pick"><input type="radio" name="heard" value="Social media"><span>Social media</span></label>
+              <label class="pick"><input type="radio" name="heard" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="error" id="quote-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--ice btn--block">Send quote request</button>
+        <p class="fine">Demo form. Nothing is sent, booked or charged. A file you pick stays on your device.</p>
+      </form>
+
+      <div class="slab form form--done" id="quote-done" hidden tabindex="-1">
+        <p class="slab__title">Request saved</p>
+        <p id="quote-summary" class="done__sum"></p>
+        <p>This is a concept, so the request was saved in this browser and was not sent. On the live site it would go to Nadeau's, and the team would follow up with a quote.</p>
+        <p>To reach Nadeau's today, call <a href="tel:+17083663333">(708) 366-3333</a> or write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a>.</p>
+        <div class="btnrow">
+          <button type="button" class="btn btn--ghost" id="quote-again">Start another request</button>
+          <a class="btn btn--ghost" href="#admin">See it in the demo inbox</a>
+        </div>
+      </div>
+
+      <aside class="quote__side">
+        <div class="slab sidecard">
+          <p class="slab__title">Good to know</p>
+          <ul class="plain">
+            <li>Everything is made to order with ice grown in the Forest Park facility.</li>
+            <li>A carved full block weighs about 250 lb. A half block is about 125 lb.</li>
+            <li>Bigger pieces may need extra support or a spot on the floor. The team goes over setup with you.</li>
+            <li>Nadeau's delivers drainage gear and instructions with the piece.</li>
+          </ul>
+          <p><a class="textlink" href="#faq">Read the FAQ and tray sizes</a></p>
+        </div>
+        <div class="slab sidecard">
+          <p class="slab__title">Rather talk?</p>
+          <p><a class="bigphone" href="tel:+17083663333">(708) 366-3333</a></p>
+          <p><a href="mailto:info@nadeauice.com">info@nadeauice.com</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= DRY ICE ================= -->
+  <section class="view" data-view="dry-ice" data-title="Dry ice | Nadeau's Ice Sculptures concept" aria-labelledby="h-dry">
+    <div class="wrap pagehead">
+      <p class="eyebrow">Dry ice</p>
+      <h1 id="h-dry" class="ice-text" tabindex="-1">Dry ice, ready when you arrive</h1>
+      <p class="lede">Freezer went out? Shipping perishables? Looking to add some fog to a cocktail party? Nadeau's sells dry ice in 10, 25 and 50 pound bags.</p>
+      <p class="status" data-dry-status aria-live="polite">Pickup Tuesday to Saturday, 9 am to 4 pm</p>
+    </div>
+    <div class="wrap dry">
+      <div class="dry__info">
+        <ul class="bags bags--lg" aria-label="Dry ice prices">
+          <li class="slab bag"><span class="bag__w">10 lb</span><span class="bag__p">$25</span><span class="bag__r">$2.50 per lb</span></li>
+          <li class="slab bag"><span class="bag__w">25 lb</span><span class="bag__p">$50</span><span class="bag__r">$2.00 per lb</span></li>
+          <li class="slab bag"><span class="bag__w">50 lb</span><span class="bag__p">$95</span><span class="bag__r">$1.90 per lb</span></li>
+        </ul>
+        <ul class="plain">
+          <li>Pickup at 7623 Roosevelt Road, Forest Park.</li>
+          <li>Pickup hours are 9 am to 4 pm, Tuesday to Saturday, unless you make other arrangements.</li>
+          <li>Call ahead so the order is ready: <a href="tel:+17083663333">(708) 366-3333</a>.</li>
+          <li>Nadeau's has a dry ice safety video on its <a href="https://www.nadeauice.com/dryice" target="_blank" rel="noopener">dry ice page</a>.</li>
+        </ul>
+      </div>
+
+      <form class="slab form" id="dry-form" novalidate aria-labelledby="dry-title">
+        <p class="slab__title" id="dry-title">Reserve for pickup</p>
+        <div class="cols">
+          <div class="field">
+            <label for="d-size">Bag size</label>
+            <select id="d-size" name="size">
+              <option value="10">10 lb, $25</option>
+              <option value="25" selected>25 lb, $50</option>
+              <option value="50">50 lb, $95</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="d-qty">How many bags</label>
+            <input type="number" id="d-qty" name="qty" min="1" max="20" value="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="d-date">Pickup day</label>
+            <input type="date" id="d-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="d-time">Pickup time</label>
+            <select id="d-time" name="time"></select>
+          </div>
+          <div class="field">
+            <label for="d-name">Name</label>
+            <input type="text" id="d-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="d-phone">Phone</label>
+            <input type="tel" id="d-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+        <p class="total" aria-live="polite">Total at pickup: <strong id="d-total">$50</strong> <span id="d-weight">for 25 lb</span></p>
+        <p class="error" id="dry-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--ice btn--block">Reserve dry ice</button>
+        <p class="fine">Demo form. Nothing is reserved or charged. To order real dry ice, call ahead.</p>
+      </form>
+
+      <div class="slab form form--done" id="dry-done" hidden tabindex="-1">
+        <p class="slab__title">Reservation saved</p>
+        <p id="dry-summary" class="done__sum"></p>
+        <p>This is a concept, so nothing was reserved. To order real dry ice, call <a href="tel:+17083663333">(708) 366-3333</a> before you come.</p>
+        <button type="button" class="btn btn--ghost" id="dry-again">Make another reservation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ICE HOUSE ================= -->
+  <section class="view" data-view="ice-house" data-title="The Ice House | Nadeau's Ice Sculptures concept" aria-labelledby="h-house">
+    <div class="wrap pagehead">
+      <p class="eyebrow">7623 Roosevelt Road, Forest Park</p>
+      <h1 id="h-house" class="ice-text" tabindex="-1">The Ice House</h1>
+      <p class="lede">Where the ice is grown and carved. It is also a place to throw a party, take a tour or book a live demo.</p>
+    </div>
+    <div class="wrap house">
+      <div class="house__list">
+        <article class="slab housecard">
+          <h2 class="h3">Party room</h2>
+          <p>Nadeau's has a party space ready for your ideas. Included: full use of two party rooms and the freezer, music and projector options, tables and chairs, an ice house tour and one free ice game.</p>
+          <p><strong>Add-ons:</strong> live ice demos, an ice photo booth, ice painting and ice breakers.</p>
+        </article>
+        <article class="slab housecard">
+          <h2 class="h3">Tours</h2>
+          <p>Curious how ice sculptures are made? Looking for something different for a team building day or a field trip? Schedule a behind the scenes tour of the facility.</p>
+        </article>
+        <article class="slab housecard">
+          <h2 class="h3">Festivals and live demos</h2>
+          <p>Nadeau's also goes on the road for live sculpture demos, festivals and community events.</p>
+        </article>
+        <figure class="house__photo frosty">
+          <img src="img/work/bar-install.webp" alt="Crew assembling a large U shaped ice bar in a draped event space" width="1400" height="931" loading="lazy">
+          <figcaption>A bar installation mid build, from Nadeau's portfolio.</figcaption>
+        </figure>
+      </div>
+
+      <div>
+        <form class="slab form" id="house-form" novalidate aria-labelledby="house-title">
+          <p class="slab__title" id="house-title">Ask about the Ice House</p>
+          <div class="field">
+            <label for="h-type">What are you asking about</label>
+            <select id="h-type" name="type">
+              <option>Party room rental</option>
+              <option>Tour</option>
+              <option>Festival or live demo</option>
+            </select>
+          </div>
+          <div class="cols">
+            <div class="field">
+              <label for="h-date">Date in mind <span class="opt">(optional)</span></label>
+              <input type="date" id="h-date" name="date">
+            </div>
+            <div class="field">
+              <label for="h-size">Group size <span class="opt">(optional)</span></label>
+              <input type="number" id="h-size" name="size" min="1" max="5000" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="h-name">Name</label>
+              <input type="text" id="h-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="h-contact">Phone or email</label>
+              <input type="text" id="h-contact" name="contact" autocomplete="off" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="h-notes">Anything else <span class="opt">(optional)</span></label>
+            <textarea id="h-notes" name="notes" rows="3"></textarea>
+          </div>
+          <p class="error" id="house-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--ice btn--block">Send inquiry</button>
+          <p class="fine">Demo form. Nothing is sent or booked.</p>
+        </form>
+        <div class="slab form form--done" id="house-done" hidden tabindex="-1">
+          <p class="slab__title">Inquiry saved</p>
+          <p id="house-summary" class="done__sum"></p>
+          <p>This is a concept, so the inquiry was saved in this browser and was not sent. To ask Nadeau's today, call <a href="tel:+17083663333">(708) 366-3333</a> or write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a>.</p>
+          <button type="button" class="btn btn--ghost" id="house-again">Send another inquiry</button>
+        </div>
+
+        <div class="slab sidecard">
+          <p class="slab__title">Find the Ice House</p>
+          <p>7623 Roosevelt Road<br>Forest Park, IL 60130</p>
+          <p><a class="bigphone" href="tel:+17083663333">(708) 366-3333</a><br><a href="mailto:info@nadeauice.com">info@nadeauice.com</a></p>
+          <p><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Nadeau%27s%20Ice%20Sculptures%2C%207623%20Roosevelt%20Rd%2C%20Forest%20Park%2C%20IL%2060130" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="view" data-view="faq" data-title="FAQ | Nadeau's Ice Sculptures concept" aria-labelledby="h-faq">
+    <div class="wrap pagehead">
+      <p class="eyebrow">FAQ</p>
+      <h1 id="h-faq" class="ice-text" tabindex="-1">Questions, answered</h1>
+      <p class="lede">The answers on Nadeau's current FAQ page, in plain order.</p>
+    </div>
+    <div class="wrap faq">
+      <div class="faq__list">
+        <details class="slab qa" open>
+          <summary>Who is Nadeau's?</summary>
+          <p>Nadeau's Ice Sculptures, also known as Nadeau's Ice House, was founded by Jim Nadeau. The team has carved, transported and set up ice in the Chicagoland area since 1980, for thousands of clients. They handle custom sculptures and installations, cocktail ice and dry ice. Everything is made to order with ice grown in the Forest Park facility.</p>
+        </details>
+        <details class="slab qa">
+          <summary>What is the biggest sculpture you have made?</summary>
+          <p>A train for a Nabisco holiday party in East Hanover, New Jersey. It was 100 feet long and 13 feet tall, weighed 84 tons and was filled with Oreo cookies.</p>
+        </details>
+        <details class="slab qa">
+          <summary>How long does a sculpture take to carve?</summary>
+          <p>Most basic carvings take about an hour per block. Elaborate designs can take many hours and several techniques.</p>
+        </details>
+        <details class="slab qa">
+          <summary>How much does an ice carving weigh?</summary>
+          <p>A full block of ice weighs about 360 lb. Once carved, a typical full block piece weighs about 250 lb and a half block about 125 lb. Larger sculptures with several blocks may need extra support or a spot on the floor. The sales team goes over setup options with you.</p>
+        </details>
+        <details class="slab qa">
+          <summary>Why ice? Won't it melt?</summary>
+          <p>Ice is one of the most flexible decor options for an event, with a wide range of prices. Nadeau's makes everything from punch bowls and party luges to life size replicas and multi block displays. At an indoor event a sculpture lasts 8 to 15 hours at room temperature. It can take up to 2 days to melt down completely.</p>
+        </details>
+        <details class="slab qa">
+          <summary>Will my sculpture leak?</summary>
+          <p>Nadeau's delivers drainage products and care instructions as agreed in the sales order. The client is responsible for checking the drain gear and emptying it when needed, and for breakdown and disposal unless something else was discussed. Nadeau's may charge a $300 rush breakdown fee for breakdown requests made within 24 hours of the event.</p>
+        </details>
+        <details class="slab qa" id="faq-space">
+          <summary>How much space will my sculpture take up?</summary>
+          <p>It depends on the tray under it. These sizes come from Nadeau's 2024 tray setup sheet.</p>
+          <div class="tablewrap">
+            <table class="trays">
+              <caption class="sr">Tray sizes and the table space each one needs</caption>
+              <thead><tr><th scope="col">Tray</th><th scope="col">Tray size</th><th scope="col">Space to allow</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Large (long) tray</th><td>42 x 23 x 3 in</td><td>46 x 28 in of table</td></tr>
+                <tr><th scope="row">Small (classic) tray</th><td>25 x 23 x 3 in</td><td>26 x 26 in of table</td></tr>
+                <tr><th scope="row">Round tray</th><td>20 in across</td><td>22 x 24 in of table</td></tr>
+                <tr><th scope="row">Large bar floor tray</th><td>52 x 26 x 7 in</td><td>52 x 26 in of floor</td></tr>
+                <tr><th scope="row">Small bar floor tray</th><td>26 x 25 x 7 in</td><td>25 x 26 in of floor</td></tr>
+                <tr><th scope="row">Party luge tray</th><td>20 x 10 x 3 in</td><td>20 x 10 in of table</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Standard trays come with a twist fit connector and drainage tube, support foam and a bar light. The luge tray comes with two wrapped foam blocks for absorption.</p>
+        </details>
+        <details class="slab qa">
+          <summary>What if I need to cancel my order?</summary>
+          <p>If you have to move the date, Nadeau's will do its best to accommodate the delivery. At its discretion, Nadeau's may keep a $100 cancellation fee per confirmed order rather than the invoiced total. All sales are final, with no refunds.</p>
+        </details>
+        <details class="slab qa">
+          <summary>What if something happens during the event?</summary>
+          <p>Nadeau's does everything it can to deliver a safe, sturdy and leak free sculpture. Once the crew leaves and the event begins, they no longer control what happens to it. Nadeau's recommends special event insurance.</p>
+        </details>
+        <details class="slab qa">
+          <summary>What if I have more questions?</summary>
+          <p>Write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a> or call <a href="tel:+17083663333">(708) 366-3333</a>.</p>
+        </details>
+      </div>
+      <aside class="faq__side">
+        <figure class="frosty faq__photo">
+          <img src="img/thumb/reindeer.webp" alt="Reindeer carved in clear ice with a red nose" width="525" height="720" loading="lazy">
+          <figcaption>Reindeer, from the Holidays portfolio.</figcaption>
+        </figure>
+        <div class="slab sidecard">
+          <p class="slab__title">Ready to ask for a price?</p>
+          <p><a class="btn btn--ice btn--block" href="#quote">Get a quote</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN (demo staff inbox) ================= -->
+  <section class="view" data-view="admin" data-title="Demo inbox | Nadeau's Ice Sculptures concept" aria-labelledby="h-admin">
+    <div class="wrap pagehead">
+      <p class="eyebrow">Staff only</p>
+      <h1 id="h-admin" class="ice-text" tabindex="-1">Demo inbox</h1>
+      <p class="lede">Quote requests, dry ice reservations and Ice House inquiries from the forms on this site.</p>
+      <p class="note">This is a demo inbox with no login. It shows only what was entered in this browser. On the live site it would sit behind a staff login, and each new request would also alert the team by email or text.</p>
+      <div class="btnrow">
+        <button type="button" class="btn btn--ghost btn--sm" id="admin-sample">Add sample requests</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="admin-clear">Clear inbox</button>
+      </div>
+      <p class="fine" id="admin-count" aria-live="polite"></p>
+    </div>
+    <div class="wrap">
+      <div class="inbox" id="inbox"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div>
+      <p class="wordmark wordmark--foot"><span class="wordmark__name">Nadeau's</span><span class="wordmark__sub">Ice Sculptures</span></p>
+      <p>7623 Roosevelt Road<br>Forest Park, IL 60130</p>
+      <p><a href="tel:+17083663333">(708) 366-3333</a><br><a href="mailto:info@nadeauice.com">info@nadeauice.com</a></p>
+    </div>
+    <div>
+      <p class="foot__h">Dry ice pickup</p>
+      <p>Tuesday to Saturday<br>9 am to 4 pm</p>
+      <p class="foot__h">Follow</p>
+      <p class="socials">
+        <a href="https://www.instagram.com/nadeauice/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/nadeausice" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.pinterest.com/nadeauice/" target="_blank" rel="noopener">Pinterest</a>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot__h">Pages</p>
+      <ul>
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="#quote">Get a quote</a></li>
+        <li><a href="#dry-ice">Dry ice</a></li>
+        <li><a href="#ice-house">The Ice House</a></li>
+        <li><a href="#faq">FAQ and tray sizes</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__note">
+    <p>Concept by Jason Kemp. Not the business's live site. Nothing here books or charges. Photos are Nadeau's own, from nadeauice.com, shown for this preview only.</p>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a href="tel:+17083663333"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 5.900 5.900l1.500-2 4.500 1.500v3A2.600 2.600 0 0 1 18.400 21 15.400 15.400 0 0 1 3 5.600 2.600 2.600 0 0 1 5.600 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Call</span></a>
+  <a href="#quote" class="actionbar__main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 7v10l8 5 8-5V7Zm0 0v20M4 7l8 5 8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Quote</span></a>
+  <a href="#dry-ice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 .500-7.900A5 5 0 0 1 17 8a3.500 3.500 0 0 1 .500 7M8 19h8M10 22h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dry ice</span></a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Nadeau%27s%20Ice%20Sculptures%2C%207623%20Roosevelt%20Rd%2C%20Forest%20Park%2C%20IL%2060130" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Directions</span></a>
+</nav>
+
+<!-- Portfolio lightbox -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox__in">
+    <div class="lightbox__media">
+      <img id="lightbox-img" alt="" width="1400" height="1400">
+    </div>
+    <div class="lightbox__bar">
+      <div>
+        <p class="tile__cat" id="lightbox-cat"></p>
+        <h2 class="h3" id="lightbox-title"></h2>
+        <p class="fine" id="lightbox-pos"></p>
+      </div>
+      <div class="lightbox__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="lightbox-prev">Previous</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="lightbox-next">Next</button>
+        <button type="button" class="btn btn--ice btn--sm" id="lightbox-quote">Quote one like this</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="lightbox-close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- About this concept -->
+<dialog class="concept" id="concept" aria-labelledby="concept-title">
+  <div class="concept__head">
+    <h2 id="concept-title">About this concept</h2>
+    <button type="button" class="btn btn--ghost btn--sm" id="close-concept">Close</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Concept notes">
+    <button type="button" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="true">Today</button>
+    <button type="button" role="tab" id="tab-changed" aria-controls="panel-changed" aria-selected="false" tabindex="-1">What changed</button>
+    <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1">Plan</button>
+    <button type="button" role="tab" id="tab-questions" aria-controls="panel-questions" aria-selected="false" tabindex="-1">Questions</button>
+  </div>
+  <div class="concept__body">
+    <div role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="0">
+      <p>A read of nadeauice.com in a browser on December 5, 2026. The work is the strongest part of the site: over 1,000 portfolio photos in nine categories, a catalog with numbered designs, posted dry ice prices and a quote form. The notes below are about how a visitor gets from the photos to a quote.</p>
+      <ul>
+        <li><strong>The portfolio and the quote form never meet.</strong> The photos have no captions and no button. To ask for a piece, a visitor has to describe it in a blank Message box, or copy a catalog number such as B07 by hand.</li>
+        <li><strong>The quote form asks for a Subject, a Message and a Description,</strong> all three required. It has no place for the venue, the guest count or a logo file.</li>
+        <li><strong>The first screen is the name and two buttons.</strong> The ice itself starts below the fold.</li>
+        <li><strong>Party room rentals, tours and festivals sit at the bottom of the FAQ page,</strong> and their three photos did not load when checked.</li>
+        <li><strong>Dry ice has prices but no way to order online.</strong> The page says to call ahead.</li>
+        <li><strong>Tray sizes are one image,</strong> which is hard to read on a phone.</li>
+        <li><strong>The Jobs page</strong> still lists ice carvers for the 2023 to 2024 holidays.</li>
+      </ul>
+      <p><strong>The biggest leak:</strong> the best sales tool Nadeau's has is 40 years of photos, and none of them lead to a quote.</p>
+      <div class="befores">
+        <figure><img src="img/before/home.webp" alt="Screenshot of the current home page: the Nadeau's sign image and two buttons" width="1200" height="590" loading="lazy"><figcaption>Home page today</figcaption></figure>
+        <figure><img src="img/before/portfolio.webp" alt="Screenshot of the current Promotion portfolio page: a grid of photos with no captions" width="1200" height="590" loading="lazy"><figcaption>Portfolio today: photos, no captions, no button</figcaption></figure>
+        <figure><img src="img/before/quote.webp" alt="Screenshot of the current quote form with Name, Email, Phone, Subject and Message fields" width="1200" height="590" loading="lazy"><figcaption>Quote form today</figcaption></figure>
+        <figure><img src="img/before/faq-rentals.webp" alt="Screenshot of the rentals and tours sections at the bottom of the current FAQ page, with two photos that did not load" width="1200" height="590" loading="lazy"><figcaption>Rentals and tours, at the bottom of the FAQ</figcaption></figure>
+      </div>
+      <p class="fine">Screenshots are desktop width. A phone width capture was not possible in this session.</p>
+    </div>
+
+    <div role="tabpanel" id="panel-changed" aria-labelledby="tab-changed" tabindex="0" hidden>
+      <ul>
+        <li><strong>Every photo is a way to ask.</strong> Open a piece, tap "Quote one like this", and the request arrives with the photo attached.</li>
+        <li><strong>A quote form that asks what the team needs:</strong> date, event, venue, guests, the kind of ice, a catalog number and a logo file. Three open text boxes became one.</li>
+        <li><strong>A quote starter on the first screen,</strong> next to a piece from the portfolio.</li>
+        <li><strong>The Ice House has its own page:</strong> party room, tours and live demos, with one inquiry form.</li>
+        <li><strong>Dry ice can be reserved for pickup,</strong> with the total shown and only the posted pickup days and hours offered.</li>
+        <li><strong>The FAQ answers the melt question up front,</strong> and the tray sheet is a table that reads on a phone.</li>
+        <li><strong>A staff inbox.</strong> Open the <a href="#admin" data-close-concept>demo inbox</a> to see what the three forms save.</li>
+        <li><strong>A bar of four buttons on phones:</strong> call, quote, dry ice, directions.</li>
+      </ul>
+      <p class="fine">The look comes from the shop: a dark freezer, clear blocks with bright cut edges, and one uplight color. The type is Big Shoulders, the City of Chicago's typeface.</p>
+    </div>
+
+    <div role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" tabindex="0" hidden>
+      <ol>
+        <li><strong>Fifteen minutes in person.</strong> Walk through this concept and the questions in the next tab.</li>
+        <li><strong>Photos.</strong> Pick the pieces to feature from the full portfolio and use the original files. Decide which client logos can be shown.</li>
+        <li><strong>Real inbox.</strong> Connect the three forms to a small database with a staff login, and send an email or text when a request comes in.</li>
+        <li><strong>Catalog.</strong> Bring the numbered catalog over so each design can be picked in the quote form.</li>
+        <li><strong>Launch on nadeauice.com.</strong> Point the domain, remove the search engine block, and redirect the old page addresses.</li>
+      </ol>
+      <div class="proposal">
+        <p class="proposal__h">Jason's proposal, to adjust</p>
+        <p>One flat fee to build and launch, or part of it traded for ice. After launch, a small monthly amount covers hosting, photo updates and the inbox. No long contract.</p>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" tabindex="0" hidden>
+      <ul>
+        <li>Which portfolio pieces sell best, and which client logos are you free to show?</li>
+        <li>Who should get the alert when a quote request comes in?</li>
+        <li>How much notice do you need for a custom piece, and is there a rush option?</li>
+        <li>How far do you deliver, and how is delivery priced?</li>
+        <li>Would starting prices on catalog designs help or hurt?</li>
+        <li>What are the shop hours, beyond dry ice pickup from Tuesday to Saturday?</li>
+        <li>Would you take dry ice reservations online, or keep it to phone calls?</li>
+        <li>What do the party room and tours cost, and how many people fit?</li>
+        <li>Is the wholesale page for cocktail ice accounts, and should it stay behind a password?</li>
+        <li>Are you hiring now? The Jobs page can be updated or removed.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/site.js"></script>
+</body>
+</html>
