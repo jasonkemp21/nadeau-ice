@@ -12,8 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<script src="config.js"></script>
 <script>
   document.documentElement.classList.add("js");
+  document.documentElement.setAttribute("data-mode", (window.NADEAU_CONFIG && window.NADEAU_CONFIG.supabaseUrl && window.NADEAU_CONFIG.supabaseKey) ? "live" : "demo");
   try { var led = localStorage.getItem("nadeau.concept.led"); if (led) { document.documentElement.setAttribute("data-led", led); } } catch (e) {}
 </script>
 </head>
@@ -403,19 +405,22 @@
           </div>
         </fieldset>
 
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" tabindex="-1" autocomplete="off" data-hp></label></div>
         <p class="error" id="quote-error" role="alert" hidden></p>
         <button type="submit" class="btn btn--ice btn--block">Send quote request</button>
-        <p class="fine">Demo form. Nothing is sent, booked or charged. A file you pick stays on your device.</p>
+        <p class="fine" data-when="demo">Demo form. The request is saved in this browser only. Nothing is booked or charged. A file you pick stays on your device.</p>
+        <p class="fine" data-when="live">Working demo. This goes to the concept's staff inbox, where staff with a login can read it. It does not reach Nadeau's own phone or email. Nothing is booked or charged, and a file you pick is not uploaded.</p>
       </form>
 
       <div class="slab form form--done" id="quote-done" hidden tabindex="-1">
         <p class="slab__title">Request saved</p>
         <p id="quote-summary" class="done__sum"></p>
-        <p>This is a concept, so the request was saved in this browser and was not sent. On the live site it would go to Nadeau's, and the team would follow up with a quote.</p>
+        <p data-when="demo">This is a concept, so the request was saved in this browser and was not sent. Open the staff inbox on this same device to see it.</p>
+        <p data-when="live">This is a concept. Your request is now in the staff inbox at /admin, where staff with a login can read it. It was not sent to Nadeau's own phone or email.</p>
         <p>To reach Nadeau's today, call <a href="tel:+17083663333">(708) 366-3333</a> or write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a>.</p>
         <div class="btnrow">
           <button type="button" class="btn btn--ghost" id="quote-again">Start another request</button>
-          <a class="btn btn--ghost" href="#admin">See it in the demo inbox</a>
+          <a class="btn btn--ghost" href="admin/">Open the staff inbox</a>
         </div>
       </div>
 
@@ -495,16 +500,23 @@
           </div>
         </div>
         <p class="total" aria-live="polite">Total at pickup: <strong id="d-total">$50</strong> <span id="d-weight">for 25 lb</span></p>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" tabindex="-1" autocomplete="off" data-hp></label></div>
         <p class="error" id="dry-error" role="alert" hidden></p>
         <button type="submit" class="btn btn--ice btn--block">Reserve dry ice</button>
-        <p class="fine">Demo form. Nothing is reserved or charged. To order real dry ice, call ahead.</p>
+        <p class="fine" data-when="demo">Demo form. The reservation is saved in this browser only. To order real dry ice, call ahead.</p>
+        <p class="fine" data-when="live">Working demo. This goes to the concept's staff inbox, not to Nadeau's own phone. Nothing is charged. To order real dry ice today, call ahead.</p>
       </form>
 
       <div class="slab form form--done" id="dry-done" hidden tabindex="-1">
         <p class="slab__title">Reservation saved</p>
         <p id="dry-summary" class="done__sum"></p>
-        <p>This is a concept, so nothing was reserved. To order real dry ice, call <a href="tel:+17083663333">(708) 366-3333</a> before you come.</p>
-        <button type="button" class="btn btn--ghost" id="dry-again">Make another reservation</button>
+        <p data-when="demo">This is a concept, so the reservation was saved in this browser only.</p>
+        <p data-when="live">This is a concept. The reservation is now in the staff inbox at /admin. It was not sent to Nadeau's own phone.</p>
+        <p>To order real dry ice, call <a href="tel:+17083663333">(708) 366-3333</a> before you come.</p>
+        <div class="btnrow">
+          <button type="button" class="btn btn--ghost" id="dry-again">Make another reservation</button>
+          <a class="btn btn--ghost" href="admin/">Open the staff inbox</a>
+        </div>
       </div>
     </div>
   </section>
@@ -570,15 +582,22 @@
             <label for="h-notes">Anything else <span class="opt">(optional)</span></label>
             <textarea id="h-notes" name="notes" rows="3"></textarea>
           </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" tabindex="-1" autocomplete="off" data-hp></label></div>
           <p class="error" id="house-error" role="alert" hidden></p>
           <button type="submit" class="btn btn--ice btn--block">Send inquiry</button>
-          <p class="fine">Demo form. Nothing is sent or booked.</p>
+          <p class="fine" data-when="demo">Demo form. The inquiry is saved in this browser only. Nothing is booked.</p>
+          <p class="fine" data-when="live">Working demo. This goes to the concept's staff inbox, not to Nadeau's own phone or email. Nothing is booked.</p>
         </form>
         <div class="slab form form--done" id="house-done" hidden tabindex="-1">
           <p class="slab__title">Inquiry saved</p>
           <p id="house-summary" class="done__sum"></p>
-          <p>This is a concept, so the inquiry was saved in this browser and was not sent. To ask Nadeau's today, call <a href="tel:+17083663333">(708) 366-3333</a> or write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a>.</p>
-          <button type="button" class="btn btn--ghost" id="house-again">Send another inquiry</button>
+          <p data-when="demo">This is a concept, so the inquiry was saved in this browser and was not sent.</p>
+          <p data-when="live">This is a concept. The inquiry is now in the staff inbox at /admin. It was not sent to Nadeau's own phone or email.</p>
+          <p>To ask Nadeau's today, call <a href="tel:+17083663333">(708) 366-3333</a> or write to <a href="mailto:info@nadeauice.com">info@nadeauice.com</a>.</p>
+          <div class="btnrow">
+            <button type="button" class="btn btn--ghost" id="house-again">Send another inquiry</button>
+            <a class="btn btn--ghost" href="admin/">Open the staff inbox</a>
+          </div>
         </div>
 
         <div class="slab sidecard">
@@ -669,24 +688,6 @@
     </div>
   </section>
 
-  <!-- ================= ADMIN (demo staff inbox) ================= -->
-  <section class="view" data-view="admin" data-title="Demo inbox | Nadeau's Ice Sculptures concept" aria-labelledby="h-admin">
-    <div class="wrap pagehead">
-      <p class="eyebrow">Staff only</p>
-      <h1 id="h-admin" class="ice-text" tabindex="-1">Demo inbox</h1>
-      <p class="lede">Quote requests, dry ice reservations and Ice House inquiries from the forms on this site.</p>
-      <p class="note">This is a demo inbox with no login. It shows only what was entered in this browser. On the live site it would sit behind a staff login, and each new request would also alert the team by email or text.</p>
-      <div class="btnrow">
-        <button type="button" class="btn btn--ghost btn--sm" id="admin-sample">Add sample requests</button>
-        <button type="button" class="btn btn--ghost btn--sm" id="admin-clear">Clear inbox</button>
-      </div>
-      <p class="fine" id="admin-count" aria-live="polite"></p>
-    </div>
-    <div class="wrap">
-      <div class="inbox" id="inbox"></div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
@@ -714,6 +715,7 @@
         <li><a href="#dry-ice">Dry ice</a></li>
         <li><a href="#ice-house">The Ice House</a></li>
         <li><a href="#faq">FAQ and tray sizes</a></li>
+        <li><a href="admin/">Staff inbox</a></li>
       </ul>
     </nav>
   </div>
@@ -793,7 +795,7 @@
         <li><strong>The Ice House has its own page:</strong> party room, tours and live demos, with one inquiry form.</li>
         <li><strong>Dry ice can be reserved for pickup,</strong> with the total shown and only the posted pickup days and hours offered.</li>
         <li><strong>The FAQ answers the melt question up front,</strong> and the tray sheet is a table that reads on a phone.</li>
-        <li><strong>A staff inbox.</strong> Open the <a href="#admin" data-close-concept>demo inbox</a> to see what the three forms save.</li>
+        <li><strong>A staff inbox at /admin.</strong> Every quote request, dry ice reservation and Ice House inquiry lands in one place, with the photo attached, a status and room for staff notes. Open the <a href="admin/">staff inbox</a>.</li>
         <li><strong>A bar of four buttons on phones:</strong> call, quote, dry ice, directions.</li>
       </ul>
       <p class="fine">The look comes from the shop: a dark freezer, clear blocks with bright cut edges, and one uplight color. The type is Big Shoulders, the City of Chicago's typeface.</p>
@@ -803,7 +805,7 @@
       <ol>
         <li><strong>Fifteen minutes in person.</strong> Walk through this concept and the questions in the next tab.</li>
         <li><strong>Photos.</strong> Pick the pieces to feature from the full portfolio and use the original files. Decide which client logos can be shown.</li>
-        <li><strong>Real inbox.</strong> Connect the three forms to a small database with a staff login, and send an email or text when a request comes in.</li>
+        <li><strong>Inbox.</strong> The staff inbox is built. Move it to a database account Nadeau's owns, add each staff login, and send an email or text when a request comes in.</li>
         <li><strong>Catalog.</strong> Bring the numbered catalog over so each design can be picked in the quote form.</li>
         <li><strong>Launch on nadeauice.com.</strong> Point the domain, remove the search engine block, and redirect the old page addresses.</li>
       </ol>
@@ -816,7 +818,7 @@
     <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" tabindex="0" hidden>
       <ul>
         <li>Which portfolio pieces sell best, and which client logos are you free to show?</li>
-        <li>Who should get the alert when a quote request comes in?</li>
+        <li>Who should have a login to the staff inbox, and who should get the alert when a request comes in?</li>
         <li>How much notice do you need for a custom piece, and is there a rush option?</li>
         <li>How far do you deliver, and how is delivery priced?</li>
         <li>Would starting prices on catalog designs help or hurt?</li>

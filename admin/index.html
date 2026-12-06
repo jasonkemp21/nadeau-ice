@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-led="glacier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff inbox | Nadeau's Ice Sculptures concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script src="../config.js"></script>
+<script>
+  document.documentElement.classList.add("js");
+  try { var led = localStorage.getItem("nadeau.concept.led"); if (led) { document.documentElement.setAttribute("data-led", led); } } catch (e) {}
+</script>
+</head>
+<body class="admin">
+
+<div class="concept-strip" role="note" aria-label="Concept notice">
+  <div class="adm-wrap concept-strip__in">
+    <p>Concept by Jason Kemp. Not the business's live site. Nothing here books or charges.</p>
+    <a class="linkbtn" href="../">Back to the site</a>
+  </div>
+</div>
+
+<header class="adm-top">
+  <div class="adm-wrap adm-top__in">
+    <a class="wordmark" href="../" aria-label="Nadeau's Ice Sculptures, back to the site">
+      <span class="wordmark__name">Nadeau's</span>
+      <span class="wordmark__sub">Staff inbox</span>
+    </a>
+    <div class="adm-who" id="who" hidden>
+      <span id="who-email"></span>
+      <button type="button" class="btn btn--ghost btn--sm" id="signout">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="adm-main" id="main">
+
+  <!-- Sign in. Shown when the database is connected and nobody is signed in. -->
+  <section class="adm-wrap" id="gate" hidden aria-labelledby="gate-title">
+    <form class="slab gate" id="signin" novalidate>
+      <h1 class="h3" id="gate-title">Staff sign in</h1>
+      <p class="gate__sub">Requests from the website land here. Sign in with your staff email.</p>
+      <div class="field">
+        <label for="si-email">Email</label>
+        <input type="email" id="si-email" autocomplete="username" inputmode="email" required>
+      </div>
+      <div class="field">
+        <label for="si-pw">Password</label>
+        <input type="password" id="si-pw" autocomplete="current-password" required>
+      </div>
+      <p class="error" id="si-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn--ice btn--block">Sign in</button>
+      <p class="fine">No account? Staff logins are added by whoever manages the site. There is no public sign up.</p>
+    </form>
+  </section>
+
+  <!-- The inbox -->
+  <section class="adm-wrap adm-app" id="app" hidden aria-labelledby="app-title">
+    <div class="adm-head">
+      <div>
+        <h1 class="ice-text adm-title" id="app-title">Requests</h1>
+        <p class="fine" id="updated" aria-live="polite"></p>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn btn--ghost btn--sm" id="refresh">Refresh</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="export">Export CSV</button>
+      </div>
+    </div>
+
+    <p class="note" id="demo-banner" hidden>Demo mode. The database is not connected yet, so this page shows only requests made in this browser on this device. Once it is connected, staff sign in here and see every request from every visitor.</p>
+    <p class="error" id="app-error" role="alert" hidden></p>
+
+    <ul class="adm-stats" aria-label="Request counts">
+      <li class="slab adm-stat"><span class="adm-stat__n" id="n-new">0</span><span class="adm-stat__l">New</span></li>
+      <li class="slab adm-stat"><span class="adm-stat__n" id="n-working">0</span><span class="adm-stat__l">In progress</span></li>
+      <li class="slab adm-stat"><span class="adm-stat__n" id="n-done">0</span><span class="adm-stat__l">Done</span></li>
+      <li class="slab adm-stat"><span class="adm-stat__n" id="n-week">0</span><span class="adm-stat__l">Received in the last 7 days</span></li>
+    </ul>
+
+    <section class="slab pickups" id="pickups" hidden aria-labelledby="pickups-title">
+      <h2 class="slab__title" id="pickups-title">Dry ice pickups coming up</h2>
+      <ul class="pickups__list" id="pickups-list"></ul>
+    </section>
+
+    <div class="adm-tools">
+      <div class="chips adm-chips" id="kind-chips" role="group" aria-label="Kind of request"></div>
+      <div class="chips adm-chips" id="status-chips" role="group" aria-label="Status"></div>
+      <div class="field adm-search">
+        <label class="sr" for="search">Search requests</label>
+        <input type="search" id="search" placeholder="Search by name, phone, email or words" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="adm-layout" id="layout">
+      <div>
+        <p class="fine" id="list-count" aria-live="polite"></p>
+        <div class="adm-list" id="list"></div>
+        <div class="btnrow adm-demo" id="demo-tools" hidden>
+          <button type="button" class="btn btn--ghost btn--sm" id="add-samples">Add sample requests</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="clear-demo">Clear demo requests</button>
+        </div>
+      </div>
+      <article class="slab adm-detail" id="detail" tabindex="-1" aria-live="polite"></article>
+    </div>
+  </section>
+
+</main>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>

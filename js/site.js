@@ -89,9 +89,9 @@
     { id: "ice-shuffle", cat: "games", title: "Lit game table", alt: "Ice game table with colorful fish shapes frozen inside, lit from below", w: 960, h: 720, tw: 720, th: 540 }
   ];
 
-  var STORE_KEY = "nadeau.concept.inbox";
+  var STORE_KEY = "nadeau.concept.inbox.v2";
   var LED_KEY = "nadeau.concept.led";
-  var VIEWS = ["home", "work", "quote", "dry-ice", "ice-house", "faq", "admin"];
+  var VIEWS = ["home", "work", "quote", "dry-ice", "ice-house", "faq"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -151,25 +151,66 @@
   }
   function showError(node, msg) { node.textContent = msg; node.hidden = !msg; }
 
-  /* ---------- 3. Inbox storage ---------- */
+  /* ---------- 3. Sending requests ----------
+     With Supabase settings in config.js, a request is saved to the database and staff read it
+     at /admin on any device. Without them the site runs in demo mode: the request is kept in
+     this browser only, and /admin on this same device shows it. */
 
-  function loadInbox() {
+  var CFG = window.NADEAU_CONFIG || {};
+  var LIVE = {
+    url: String(CFG.supabaseUrl || "").replace(/\/+$/, ""),
+    key: String(CFG.supabaseKey || ""),
+    site: String(CFG.site || "nadeau-ice")
+  };
+  var CONNECTED = !!(LIVE.url && LIVE.key);
+  root.setAttribute("data-mode", CONNECTED ? "live" : "demo");
+  var FAIL = "Your request did not go through. Please call " + SITE.phoneDisplay + " or write to info@nadeauice.com.";
+
+  var memoryInbox = [];
+  function loadLocal() {
     try { var raw = localStorage.getItem(STORE_KEY); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; }
     catch (e) { return memoryInbox; }
   }
-  var memoryInbox = [];
-  function saveInbox(list) {
+  function saveLocal(list) {
     memoryInbox = list;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) { /* stays in memory for this visit */ }
   }
-  function addToInbox(entry) {
-    var list = loadInbox();
-    entry.id = "r" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
-    entry.at = new Date().toISOString();
-    entry.status = "new";
-    list.unshift(entry);
-    saveInbox(list);
-    paintInbox();
+  function cut(value, max) { return String(value || "").trim().slice(0, max); }
+
+  function busy(form, on) {
+    var b = form.querySelector('button[type="submit"]');
+    if (!b) { return; }
+    if (on) { b.setAttribute("data-label", b.textContent); b.textContent = "Sending"; b.disabled = true; }
+    else { b.textContent = b.getAttribute("data-label") || b.textContent; b.disabled = false; }
+  }
+
+  /* Resolves { ok, mode }. ok is true only when the request was stored. */
+  function sendRequest(kind, fields, details, form) {
+    var trap = form ? form.querySelector("[data-hp]") : null;
+    if (trap && trap.value) { return Promise.resolve({ ok: true, mode: "dropped" }); }   /* a bot filled the hidden field */
+    var row = {
+      site: LIVE.site, kind: kind,
+      name: cut(fields.name, 200),
+      email: cut(fields.email, 320) || null,
+      phone: cut(fields.phone, 40) || null,
+      message: cut(fields.message, 4000) || null,
+      details: details || {}
+    };
+    if (!CONNECTED) {
+      var list = loadLocal();
+      row.id = "local-" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+      row.created_at = new Date().toISOString();
+      row.status = "new"; row.staff_notes = null; row.updated_at = null;
+      list.unshift(row);
+      saveLocal(list);
+      return Promise.resolve({ ok: true, mode: "demo" });
+    }
+    var headers = { apikey: LIVE.key, "Content-Type": "application/json", Prefer: "return=minimal" };
+    /* Older anon keys are JWTs and go in both headers. Newer publishable keys go in apikey only. */
+    if (/^eyJ/.test(LIVE.key)) { headers.Authorization = "Bearer " + LIVE.key; }
+    return fetch(LIVE.url + "/rest/v1/site_requests", { method: "POST", headers: headers, body: JSON.stringify(row) })
+      .then(function (res) { return { ok: res.ok, mode: "live" }; })
+      .catch(function () { return { ok: false, mode: "live" }; });
   }
 
   /* ---------- 4. Uplight color ---------- */
@@ -406,19 +447,25 @@
 
       var heard = $('#quote-form input[name="heard"]:checked');
       var file = $("#q-file");
-      addToInbox({
-        type: "quote", ref: refPiece, date: date, event: event,
-        venue: $("#q-venue").value.trim(), guests: $("#q-guests").value.trim(),
-        ice: ice, code: code, desc: desc,
-        file: file.files && file.files[0] ? file.files[0].name : "",
-        name: name, phone: phone, email: email, heard: heard ? heard.value : ""
-      });
       var piece = refPiece ? pieceById(refPiece) : null;
-      $("#quote-summary").textContent = name + ", " + event.toLowerCase() + " on " + prettyDate(date) + (piece ? ". Piece attached: " + piece.title + "." : ".");
-      form.hidden = true;
-      var done = $("#quote-done");
-      done.hidden = false; done.focus();
-      form.reset(); setRef(null);
+      var details = {
+        date: date, event: event,
+        venue: cut($("#q-venue").value, 200), guests: cut($("#q-guests").value, 12),
+        ice: ice, code: cut(code, 60),
+        file: file.files && file.files[0] ? cut(file.files[0].name, 160) : "",
+        heard: heard ? heard.value : ""
+      };
+      if (piece) { details.ref = { id: piece.id, title: piece.title, cat: catLabel(piece.cat) }; }
+      busy(form, true);
+      sendRequest("quote", { name: name, email: email, phone: phone, message: desc }, details, form).then(function (result) {
+        busy(form, false);
+        if (!result.ok) { showError($("#quote-error"), FAIL); return; }
+        $("#quote-summary").textContent = name + ", " + event.toLowerCase() + " on " + prettyDate(date) + (piece ? ". Piece attached: " + piece.title + "." : ".");
+        form.hidden = true;
+        var done = $("#quote-done");
+        done.hidden = false; done.focus();
+        form.reset(); setRef(null);
+      });
     });
     $("#quote-again").addEventListener("click", function () { resetDone("quote"); $("#q-date").focus(); });
   }
@@ -493,12 +540,16 @@
       if (err) { if (focus) { $(focus).focus(); } return; }
       var size = $("#d-size").value;
       var total = SITE.dryPrices[size] * qty;
-      addToInbox({ type: "dryice", size: size, qty: qty, total: total, date: d, time: tm, name: name, phone: phone });
-      $("#dry-summary").textContent = name + ": " + qty + " x " + size + " lb, " + money(total) + ", pickup " + prettyDate(d) + " at " + clockText(tm) + ".";
-      form.hidden = true;
-      var done = $("#dry-done");
-      done.hidden = false; done.focus();
-      $("#d-name").value = ""; $("#d-phone").value = "";
+      busy(form, true);
+      sendRequest("dryice", { name: name, phone: phone }, { size: size, qty: qty, total: total, date: d, time: tm }, form).then(function (result) {
+        busy(form, false);
+        if (!result.ok) { showError($("#dry-error"), FAIL); return; }
+        $("#dry-summary").textContent = name + ": " + qty + " x " + size + " lb, " + money(total) + ", pickup " + prettyDate(d) + " at " + clockText(tm) + ".";
+        form.hidden = true;
+        var done = $("#dry-done");
+        done.hidden = false; done.focus();
+        $("#d-name").value = ""; $("#d-phone").value = "";
+      });
     });
     $("#dry-again").addEventListener("click", function () { resetDone("dry"); $("#d-size").focus(); });
   }
@@ -522,12 +573,17 @@
       showError($("#house-error"), err);
       if (err) { if (focus) { $(focus).focus(); } return; }
       var type = $("#h-type").value;
-      addToInbox({ type: "icehouse", about: type, date: d, size: $("#h-size").value.trim(), name: name, contact: contact, notes: $("#h-notes").value.trim() });
-      $("#house-summary").textContent = name + ", " + type.toLowerCase() + (d ? ", " + prettyDate(d) : "") + ".";
-      form.hidden = true;
-      var done = $("#house-done");
-      done.hidden = false; done.focus();
-      form.reset();
+      var byEmail = isEmail(contact);
+      busy(form, true);
+      sendRequest("icehouse", { name: name, email: byEmail ? contact : "", phone: byEmail ? "" : contact, message: $("#h-notes").value }, { about: type, date: d, size: cut($("#h-size").value, 12) }, form).then(function (result) {
+        busy(form, false);
+        if (!result.ok) { showError($("#house-error"), FAIL); return; }
+        $("#house-summary").textContent = name + ", " + type.toLowerCase() + (d ? ", " + prettyDate(d) : "") + ".";
+        form.hidden = true;
+        var done = $("#house-done");
+        done.hidden = false; done.focus();
+        form.reset();
+      });
     });
     $("#house-again").addEventListener("click", function () { resetDone("house"); $("#h-type").focus(); });
   }
@@ -549,101 +605,7 @@
     paint();
   }
 
-  /* ---------- 12. Demo inbox ---------- */
-
-  var TYPE_LABEL = { quote: "Quote request", dryice: "Dry ice pickup", icehouse: "Ice House inquiry" };
-
-  function row(dl, k, v) { if (v === undefined || v === null || v === "") { return; } dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, String(v))); }
-
-  function paintInbox() {
-    var holder = $("#inbox");
-    if (!holder) { return; }
-    var list = loadInbox();
-    var open = list.filter(function (r) { return r.status !== "handled"; }).length;
-    $("#admin-count").textContent = list.length ? list.length + " in the inbox, " + open + " not handled yet." : "";
-    holder.textContent = "";
-    if (!list.length) {
-      var empty = el("div", { "class": "slab empty" });
-      empty.appendChild(el("p", { "class": "slab__title" }, "Nothing here yet"));
-      empty.appendChild(el("p", null, "Send a quote request, a dry ice reservation or an Ice House inquiry and it shows up here. Or add samples to see how they look."));
-      holder.appendChild(empty);
-      return;
-    }
-    list.forEach(function (r) {
-      var card = el("article", { "class": "slab ticket" + (r.status === "handled" ? " is-handled" : "") });
-      var top = el("div", { "class": "ticket__top" });
-      top.appendChild(el("span", { "class": "badge" }, TYPE_LABEL[r.type] || "Request"));
-      if (r.sample) { top.appendChild(el("span", { "class": "badge badge--sample" }, "Sample")); }
-      if (r.status === "handled") { top.appendChild(el("span", { "class": "badge badge--sample" }, "Handled")); }
-      top.appendChild(el("span", { "class": "ticket__who" }, r.name || ""));
-      var when = new Date(r.at);
-      top.appendChild(el("span", { "class": "ticket__when" }, isNaN(when) ? "" : when.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })));
-      card.appendChild(top);
-
-      if (r.type === "quote" && r.ref && pieceById(r.ref)) {
-        var piece = pieceById(r.ref);
-        var ref = el("div", { "class": "ticket__ref" });
-        ref.appendChild(el("img", { src: "img/thumb/" + piece.id + ".webp", alt: piece.alt, width: "56", height: "56" }));
-        ref.appendChild(el("span", null, "Wants one like: " + piece.title + " (" + catLabel(piece.cat) + ")"));
-        card.appendChild(ref);
-      }
-
-      var dl = el("dl");
-      if (r.type === "quote") {
-        row(dl, "Event", r.event + (r.date ? ", " + prettyDate(r.date) : ""));
-        row(dl, "Venue", r.venue); row(dl, "Guests", r.guests);
-        row(dl, "Ice", (r.ice || []).join(", ")); row(dl, "Catalog", r.code);
-        row(dl, "Notes", r.desc); row(dl, "File", r.file ? r.file + " (name only, demo)" : "");
-        row(dl, "Phone", r.phone); row(dl, "Email", r.email); row(dl, "Heard via", r.heard);
-      } else if (r.type === "dryice") {
-        row(dl, "Order", r.qty + " x " + r.size + " lb, " + money(r.total));
-        row(dl, "Pickup", prettyDate(r.date) + " at " + clockText(r.time));
-        row(dl, "Phone", r.phone);
-      } else {
-        row(dl, "About", r.about); row(dl, "Date", r.date ? prettyDate(r.date) : ""); row(dl, "Group", r.size);
-        row(dl, "Contact", r.contact); row(dl, "Notes", r.notes);
-      }
-      card.appendChild(dl);
-
-      var actions = el("div", { "class": "ticket__actions" });
-      actions.appendChild(el("button", { type: "button", "class": "btn btn--ghost btn--sm", "data-act": "toggle", "data-id": r.id }, r.status === "handled" ? "Mark as new" : "Mark handled"));
-      actions.appendChild(el("button", { type: "button", "class": "btn btn--ghost btn--sm", "data-act": "delete", "data-id": r.id }, "Delete"));
-      card.appendChild(actions);
-      holder.appendChild(card);
-    });
-  }
-
-  function wireInbox() {
-    var holder = $("#inbox");
-    if (!holder) { return; }
-    holder.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest("button[data-act]") : null;
-      if (!btn) { return; }
-      var id = btn.getAttribute("data-id"), list = loadInbox();
-      if (btn.getAttribute("data-act") === "delete") { list = list.filter(function (r) { return r.id !== id; }); }
-      else { list = list.map(function (r) { if (r.id === id) { r.status = r.status === "handled" ? "new" : "handled"; } return r; }); }
-      saveInbox(list); paintInbox();
-    });
-    $("#admin-sample").addEventListener("click", function () {
-      var soon = addDays(chicagoNow().iso, 21);
-      addToInbox({ type: "icehouse", about: "Tour", date: "", size: "24", name: "Sample Teacher", contact: "(708) 555-0142", notes: "Sample entry. Field trip for a fourth grade class.", sample: true });
-      addToInbox({ type: "dryice", size: "25", qty: 2, total: 100, date: nextDryDate(), time: 10, name: "Sample Caller", phone: "(708) 555-0117", sample: true });
-      addToInbox({ type: "quote", ref: "bar-blossoms", date: soon, event: "Wedding", venue: "Oak Park", guests: "180", ice: ["Ice bar"], code: "", desc: "Sample entry. One like the blossom bar, with our monogram.", file: "", name: "Sample Couple", phone: "(708) 555-0100", email: "sample@example.com", heard: "Friend", sample: true });
-    });
-    var clear = $("#admin-clear"), armed = false;
-    clear.addEventListener("click", function () {
-      if (!armed) {
-        armed = true; clear.textContent = "Tap again to clear";
-        window.setTimeout(function () { armed = false; clear.textContent = "Clear inbox"; }, 4000);
-        return;
-      }
-      armed = false; clear.textContent = "Clear inbox";
-      saveInbox([]); paintInbox();
-    });
-    paintInbox();
-  }
-
-  /* ---------- 13. About this concept ---------- */
+  /* ---------- 12. About this concept ---------- */
 
   function wireConcept() {
     var dialog = $("#concept");
@@ -674,11 +636,12 @@
     });
   }
 
-  /* ---------- 14. Page switcher ---------- */
+  /* ---------- 13. Page switcher ---------- */
 
   function parseHash() {
     var raw = (location.hash || "").replace(/^#\/?/, "");
     var parts = raw.split("/");
+    if (parts[0] === "admin") { location.replace("admin/"); }   /* the staff inbox is its own page now */
     var view = VIEWS.indexOf(parts[0]) !== -1 ? parts[0] : "home";
     return { view: view, param: parts[1] || "" };
   }
@@ -696,7 +659,6 @@
       CATS.forEach(function (c) { if (c.id === route.param) { cat = c.id; } });
       if (cat !== currentCat || !$("#work-grid").childElementCount) { paintGrid(cat); }
     }
-    if (route.view === "admin") { paintInbox(); }
     if (!firstRoute) {
       window.scrollTo(0, 0);
       var h = active ? $("h1", active) : null;
@@ -715,7 +677,7 @@
     [qd, sd, hd].forEach(function (n) { if (n) { n.min = today; } });
   }
 
-  /* ---------- 15. Start ---------- */
+  /* ---------- 14. Start ---------- */
 
   wireLed();
   buildChips();
@@ -726,7 +688,6 @@
   wireDry();
   wireHouse();
   wireMelt();
-  wireInbox();
   wireConcept();
   wireMisc();
   paintDryStatus();

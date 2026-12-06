@@ -526,3 +526,10 @@ dialog::backdrop { background: rgba(2, 6, 12, 0.86); -webkit-backdrop-filter: bl
   .faq { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.6fr); }
 }
 @media (min-width: 1000px) { .hero__in { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); } }
+
+/* ---------- requests: demo mode or connected ---------- */
+/* config.js decides the mode. Each form carries both wordings and shows the one that is true. */
+[data-mode="demo"] [data-when="live"], [data-mode="live"] [data-when="demo"] { display: none !important; }
+/* A field people never see. A bot that fills it gets dropped. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn[disabled] { opacity: 0.6; cursor: progress; transform: none; }
